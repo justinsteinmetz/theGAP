@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gap — Student Sheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --off-white: #f0ede6;
+    --red: #c0392b;
+    --amber: #d4860a;
+    --line: #2a2a2a;
+    --dim: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 1.8rem 3rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .series {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .lesson-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    letter-spacing: 0.03em;
+    line-height: 0.88;
+  }
+
+  h1 .sub {
+    display: block;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: #444;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .version-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #333;
+    color: #555;
+    align-self: flex-start;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 3rem 4rem;
+  }
+
+  /* ---- PHASE BLOCKS ---- */
+  .phase {
+    padding: 2.2rem 0 1.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .phase:last-child { border-bottom: none; }
+
+  .phase-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .phase-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--red);
+    color: var(--red);
+  }
+
+  .phase-label.two { border-color: var(--amber); color: var(--amber); }
+  .phase-label.three { border-color: #5b8fcf; color: #5b8fcf; }
+
+  .phase h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--off-white);
+    margin-bottom: 0.6rem;
+    line-height: 1.1;
+  }
+
+  .phase > p {
+    font-size: 0.88rem;
+    color: #bbb;
+    margin-bottom: 1rem;
+  }
+
+  /* ---- TWO-QUESTION HOOK ---- */
+  .hook-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin: 1rem 0 1.4rem;
+  }
+
+  .hook-card {
+    background: var(--black);
+    padding: 1.2rem 1.3rem;
+  }
+
+  .hook-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--line);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .hook-card p {
+    font-size: 0.86rem;
+    color: #ccc;
+  }
+
+  /* ---- STAT BLOCK ---- */
+  .stat-block {
+    border: 1px solid var(--line);
+    padding: 1.4rem 1.6rem;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--red);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .stat-text {
+    font-size: 0.88rem;
+    color: #bbb;
+    line-height: 1.5;
+  }
+
+  .stat-text strong {
+    color: var(--off-white);
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: #444;
+    margin-top: 0.5rem;
+  }
+
+  /* ---- DISCUSSION QUESTION ---- */
+  .disc-q {
+    background: #0d0d0d;
+    border-left: 3px solid var(--amber);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #ddd;
+  }
+
+  .disc-q .q-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.4rem;
+  }
+
+  /* ---- WRITE LINES ---- */
+  .write-space { margin: 1rem 0; }
+
+  .write-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: #555;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .write-line {
+    border-bottom: 1px solid #1e1e1e;
+    height: 2.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ---- CONCEPT BOX ---- */
+  .concept-box {
+    border: 1px solid #5b8fcf;
+    background: rgba(91,143,207,0.05);
+    padding: 1.4rem 1.6rem;
+    margin: 1rem 0;
+  }
+
+  .concept-box .concept-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5b8fcf;
+    margin-bottom: 0.8rem;
+  }
+
+  .concept-term {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    color: var(--off-white);
+    margin-bottom: 0.2rem;
+  }
+
+  .concept-def {
+    font-size: 0.88rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .concept-components {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 1rem;
+  }
+
+  .cc-item {
+    background: rgba(91,143,207,0.04);
+    padding: 0.8rem 1rem;
+  }
+
+  .cc-word {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #5b8fcf;
+    display: block;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .cc-item p { font-size: 0.76rem; color: #888; margin: 0; }
+
+  /* ---- OWN WORDS ---- */
+  .own-words {
+    background: #0a0a0a;
+    border: 1px solid var(--line);
+    border-left: 3px solid #5b8fcf;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .own-words .ow-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5b8fcf;
+    margin-bottom: 0.6rem;
+  }
+
+  .own-words p {
+    font-size: 0.82rem;
+    color: #777;
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: #333;
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 620px) {
+    header, main { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hook-pair, .concept-components { grid-template-columns: 1fr; }
+    .stat-block { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="series">Identity &amp; Surveillance · Part 1 of 2</div>
+    <div class="lesson-tag">Year 10 · English</div>
+    <h1>The Gap<span class="sub">Between who you are and who they think you are</span></h1>
+  </div>
+  <div class="version-badge">Student Copy</div>
+</header>
+
+<main>
+
+  <!-- PHASE 1 -->
+  <div class="phase">
+    <div class="phase-meta">
+      <span class="phase-label">Part 1</span>
+    </div>
+    <h2>Two Questions</h2>
+    <p>Think — don't write yet. We'll discuss as a class first.</p>
+
+    <div class="hook-pair">
+      <div class="hook-card">
+        <div class="hook-letter">A</div>
+        <p>What three words would you use to describe yourself to someone who has never met you?</p>
+      </div>
+      <div class="hook-card">
+        <div class="hook-letter">B</div>
+        <p>What three words do you think your phone's algorithm would use to describe you — based purely on what you do?</p>
+      </div>
+    </div>
+
+    <div class="write-space">
+      <div class="write-label">After the discussion — note the difference between your two answers</div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase">
+    <div class="phase-meta">
+      <span class="phase-label two">Part 2</span>
+    </div>
+    <h2>One Number</h2>
+    <p>Read this. Then discuss the question below with a partner.</p>
+
+    <div class="stat-block">
+      <div class="stat-number">87%</div>
+      <div class="stat-text">
+        <strong>of people can be identified from just four anonymous data points.</strong>
+        You don't need a name. You don't need a face. Four pieces of behavioural data — where you were, what you bought, what you searched — and in 87 cases out of 100, researchers can work out exactly who you are.
+        <div class="stat-source">Source: de Montjoye et al., MIT Media Lab / Nature (2015)</div>
+      </div>
+    </div>
+
+    <div class="disc-q">
+      <div class="q-label">Discuss with a partner</div>
+      If someone can identify you from anonymous data — without your name, your photo, or your permission — what does that mean for the idea that your data is "private"?
+    </div>
+
+    <div class="write-space">
+      <div class="write-label">One thing from your discussion worth keeping</div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase">
+    <div class="phase-meta">
+      <span class="phase-label three">Part 3</span>
+    </div>
+    <h2>The Concept</h2>
+    <p>This is the idea we'll be working with for the next two lessons. Read it carefully.</p>
+
+    <div class="concept-box">
+      <div class="concept-label">Key Concept</div>
+      <div class="concept-term">The Identity–Profile Gap</div>
+      <div class="concept-def">
+        Your <strong style="color:var(--off-white)">identity</strong> is the story you tell about yourself — through your choices, your words, how you present yourself to others.<br><br>
+        Your <strong style="color:var(--off-white)">data profile</strong> is the story built about you from your behaviour — by systems you mostly can't see, using data you mostly didn't knowingly share.<br><br>
+        The <strong style="color:var(--off-white)">gap</strong> between them is where power operates. The profile can affect what jobs you're offered, what credit you receive, what housing you can access — without you ever knowing it exists, let alone being able to correct it.
+      </div>
+
+      <div class="concept-components">
+        <div class="cc-item">
+          <span class="cc-word">Identity</span>
+          <p>The story you tell about yourself</p>
+        </div>
+        <div class="cc-item">
+          <span class="cc-word">Data Profile</span>
+          <p>The story built from your behaviour</p>
+        </div>
+        <div class="cc-item">
+          <span class="cc-word">The Gap</span>
+          <p>Where power operates without your knowledge</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="own-words">
+      <div class="ow-label">In Your Own Words</div>
+      <p>Explain the identity–profile gap as if you were describing it to someone who wasn't in this lesson. Use an example if it helps.</p>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Deutsche Schule Prag · English Department</p>
+  <p>Year 10 · Identity / Privacy / Surveillance · Part 1 of 2</p>
+</footer>
+
+</body>
+</html>
